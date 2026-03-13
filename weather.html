@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Weather Prediction App</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='weather.css') }}">
+</head>
+<body>
+<div class="container">
+<h1>🌦️ Weather Prediction App</h1>
+
+
+<form method="POST">
+    <input type="text" name="city" placeholder="Enter city name" required>
+    <button type="submit">Get Weather</button>
+</form>
+{% if weather %}
+<p class="error">{{ error }}</p>
+{% endif %}
+
+{% if weather %}
+<div class="results">
+    <h2>{{ weather.city }}</h2>
+    <img src="http://openweathermap.org/img/w/{{ weather.icon }}.png" alt="Weather Icon">
+    <p>Temperature: {{ weather.temperature }}°C</p>
+    <p>Description: {{ weather.description }}</p>
+</div>
+{% endif %}
+
+
+</div>
+</body>
+</html>
